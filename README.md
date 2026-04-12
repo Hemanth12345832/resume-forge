@@ -27,22 +27,21 @@ Built entirely using Vanilla Javascript, CSS3, and HTML5, the app is powered by 
 
 ---
 
-## 🚨 Security & Important Warning
-Before deploying this project to any public repository, PLEASE NOTE:
-- Currently, **API Keys** (such as `GROQ_API_KEY` in `preview.js` and your `firebaseConfig` keys in `app.js`) are hardcoded directly into the frontend Javascript.
-- While Firebase config keys are generally safe exposed on the frontend, **Groq API Keys or Gemini API Keys are highly sensitive and should NOT be uploaded to a public GitHub repository!**
-- **To fix this before making the repository public**, consider migrating these calls to a Firebase Cloud Function, a secure Backend proxy, or strictly keeping this repository **Private**.
-
----
-
 ## 💻 Local Setup & Running
 Because this is a Vanilla Serverless architecture, you don't even need Node.js or `npm`.
 
+### 1. Setup API Keys & Firebase
+For security, all API keys are tracked out of the repository. You must provide them yourself locally:
+1. Locate the file named `config.example.js` in the primary directory.
+2. Duplicate it and rename it exactly to `config.js`.
+3. Open `config.js` and paste your actual Firebase project settings, Groq API key, and Gemini API key into the empty strings.
+
+### 2. Launch Local Server
 1. Clone this repository locally.
-2. Since modules are used (`type="module"`), you must serve the files through a local web server (opening the `.html` file directly in the browser will block the JS modules).
+2. Since modules are used (`type="module"`), you must serve the files through a local web server (opening the `.html` file directly securely in the browser will block the JS modules).
 3. If you use VS Code, simply install the extension **Live Server**.
 4. Right-click on `index.html` > **Open with Live Server**.
-5. Boom! The app is live and automatically connects to your managed Firebase services.
+5. Boom! The app is explicitly live and automatically connects to your managed Firebase services.
 
 ---
 

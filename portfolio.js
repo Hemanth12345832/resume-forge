@@ -71,12 +71,16 @@ downloadBtn.addEventListener('click', () => {
 
 // Auth & Data Fetching
 onAuthStateChanged(auth, async (user) => {
-    if (user) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const resumeId = urlParams.get('id');
+
+    if (resumeId) {
+        // Public viewing allowed if resume ID is passed (e.g. from QR code)
+        loadPortfolioData(user ? user.uid : null);
+    } else if (user) {
         loadPortfolioData(user.uid);
     } else {
-        // If not logged in, but there's an ID, we could allow public viewing if rules permit. 
-        // For now, based on preview.js logic, we require login.
-        showError("You must be logged in to view portfolios.");
+        showError("You must be logged in to view your latest portfolio, or provide a valid portfolio link.");
     }
 });
 

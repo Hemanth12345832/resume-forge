@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Validation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Portfolio Style -->
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="spinner-overlay">
+        <div class="spinner"></div>
+        <p>Generating your portfolio...</p>
+    </div>
+    
+    <!-- Error State -->
+    <div id="error" class="error-state" style="display: none;"></div>
+
+    <div id="portfolio-content" style="display: none;">
+        
+        <!-- Navbar -->
+        <nav class="portfolio-nav">
+            <div class="nav-logo">
+                <span id="nav-initials">PF</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+                <button id="download-resume-btn" class="nav-btn"><i class="fas fa-download"></i> Download Resume</button>
+                <a href="resumes.html" class="icon-btn" title="Back to My Resumes" style="margin-left: 10px;"><i class="fas fa-arrow-left"></i></a>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero-section" id="hero" style="position: relative;">
+            <div class="hero-profile-container" style="display: none; position: absolute; right: 5%; top: 10%; z-index: 10;">
+                <img id="hero-profile-image" src="" alt="Profile Image" style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid var(--card-bg); box-shadow: var(--shadow-xl);">
+            </div>
+            <div class="hero-content fade-up">
+                <p class="hero-greeting">Hi, my name is</p>
+                <h1 id="hero-name" class="hero-name">Name Loading...</h1>
+                <h2 id="hero-title" class="hero-title">Professional Title</h2>
+                <p id="hero-tagline" class="hero-tagline">Building modern, scalable, and responsive digital experiences with cutting-edge technologies.</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-abstract fade-in">
+                <div class="blob shape-1"></div>
+                <div class="blob shape-2"></div>
+            </div>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="stats-section fade-up" id="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-code-branch"></i>
+                    <h3 id="stat-projects">0</h3>
+                    <p>Projects</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3 id="stat-skills">0</h3>
+                    <p>Skills</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-robot"></i>
+                    <h3 id="stat-ai-score">98</h3>
+                    <p>AI ATS Score</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section fade-up" id="about">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <div class="line"></div>
+            </div>
+            <div class="about-content text-content" id="port-summary">
+                <!-- Summary Injected Here -->
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section fade-up" id="skills">
+            <div class="section-header">
+                <h2>My Expertise</h2>
+                <div class="line"></div>
+            </div>
+            <div class="skills-grid" id="port-skills">
+                <!-- Skills Progress Bars Injected Here -->
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience-section fade-up" id="experience">
+            <div class="section-header">
+                <h2>Experience</h2>
+                <div class="line"></div>
+            </div>
+            <div class="timeline" id="port-experience">
+                <!-- Experience Timeline Injected Here -->
+            </div>
+        </section>
+
+        <!-- Education & Certifications Container -->
+        <div class="fade-up" style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 4rem;">
+            <section class="education-section" id="education">
+                <div class="section-header">
+                    <h2>Education</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="text-content" id="port-education">
+                    <!-- Education injected here -->
+                </div>
+            </section>
+
+            <section class="certifications-section" id="certifications" style="display: none;">
+                <div class="section-header">
+                    <h2>Certifications</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="text-content" id="port-certifications">
+                    <!-- Certifications injected here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Projects Section -->
+        <section class="projects-section fade-up" id="projects">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <div class="line"></div>
+            </div>
+            <div class="projects-grid" id="port-projects">
+                <!-- Projects Cards Injected Here -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section fade-up" id="contact">
+            <div class="section-header" style="text-align: center; align-items: center;">
+                <h2>Get In Touch</h2>
+                <p style="color: var(--text-muted); margin-top: 10px; max-width: 600px;">I'm currently open for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+            </div>
+            
+            <div class="contact-flex" style="display: flex; gap: 3rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
+                <div class="contact-socials" style="flex: 1; min-width: 300px;">
+                    <a href="#" target="_blank" id="social-email" class="social-card" style="display: none;">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </a>
+                    <a href="#" target="_blank" id="social-github" class="social-card" style="display: none;">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="#" target="_blank" id="social-linkedin" class="social-card" style="display: none;">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="#" target="_blank" id="social-website" class="social-card" style="display: none;">
+                        <i class="fas fa-globe"></i>
+                        <span>Website</span>
+                    </a>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px;">
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! (Mock Action)'); this.reset();">
+                    <div class="form-group">
+                        <input type="text" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <h3 style="margin-bottom: 1rem; color: var(--text-color); font-size: 1.1rem;"><i class="fas fa-qrcode"></i> Scan to View Portfolio</h3>
+                <div id="portfolio-qrcode" style="display: inline-block; background: white; padding: 10px; border-radius: 10px;"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="portfolio-footer">
+            <p>Designed and Generated dynamically using <strong>Resume Forge AI</strong></p>
+            <p>&copy; <span id="current-year"></span> All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- Required for QR Code Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="module" src="portfolio.js"></script>
+</body>
+</html>

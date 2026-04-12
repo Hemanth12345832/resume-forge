@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Forge - Authentication</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    
+    <div class="auth-container">
+        <div class="auth-card">
+            
+            <div class="spinner-overlay" id="spinner">
+                <div class="spinner"></div>
+            </div>
+
+            <div class="auth-header">
+                <div class="logo-container">
+                    <img src="resume forge logo.png" alt="Resume Forge Logo" class="auth-logo-img">
+                </div>
+                <h2 id="auth-title">Welcome Back</h2>
+                <p id="auth-subtitle">Login to access your resumes</p>
+            </div>
+
+            <!-- Global Error Message -->
+            <div class="error-message" id="global-error" style="text-align: center; margin-bottom: 15px; font-size: 14px;"></div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="john@example.com" required>
+                    <div class="error-message" id="login-email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                    <div class="error-message" id="login-password-error"></div>
+                </div>
+                <button type="submit" class="auth-btn">Log In</button>
+                <div class="toggle-form">
+                    Don't have an account? <a href="#" id="show-signup">Sign Up</a>
+                </div>
+            </form>
+
+            <!-- Signup Form (Hidden by default) -->
+            <form id="signup-form" class="hidden">
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="john@example.com" required>
+                    <div class="error-message" id="signup-email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                    <div class="error-message" id="signup-password-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm your password" required>
+                    <div class="error-message" id="signup-confirm-error"></div>
+                </div>
+                <button type="submit" class="auth-btn">Create Account</button>
+                <div class="toggle-form">
+                    Already have an account? <a href="#" id="show-login">Log In</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Firebase Auth Logic -->
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

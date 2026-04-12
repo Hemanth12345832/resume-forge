@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Forge - Create Resume</title>
+    <!-- Core styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Navbar styles from dashboard -->
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Form Layout specific styles -->
+    <link rel="stylesheet" href="resume-form.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body-new">
+
+    <!-- Navbar Reused from Dashboard -->
+    <header class="top-navbar">
+        <div class="navbar-left">
+            <a href="dashboard.html"><img src="resume forge logo.png" alt="Resume Forge Logo" class="dashboard-logo-new"></a>
+        </div>
+        
+        <nav class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-layer-group"></i> Dashboard</a></li>
+                <li><a href="resumes.html"><i class="fas fa-file-invoice"></i> My Resumes</a></li>
+            </ul>
+        </nav>
+
+        <div class="navbar-right">
+            <div class="user-profile">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <span id="user-email" class="user-email-text">Loading...</span>
+            </div>
+            <button id="logout-btn" class="navbar-logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Create Your AI Resume</h2>
+                <p>Fill out your details below and allow our advanced AI system to tailor a high-impact professional resume.</p>
+            </div>
+
+            <form id="resume-input-form" novalidate>
+                
+                <!-- Section 1: Detailed Personal Info -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group form-group-full">
+                            <label for="fullName">Full Name <span style="color:#ff4d4f">*</span></label>
+                            <input type="text" id="fullName" class="form-control" placeholder="e.g. John Doe" required>
+                            <div class="error-text" id="error-fullName">Please enter your full name.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <span style="color:#ff4d4f">*</span></label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                            <div class="error-text" id="error-email">Please enter a valid email address.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span style="color:#ff4d4f">*</span></label>
+                            <input type="tel" id="phone" class="form-control" placeholder="e.g. 1234567890" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                            <div class="error-text" id="error-phone">Please provide a valid phone number.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="githubLink">GitHub URL <span style="color:#ff4d4f">*</span></label>
+                            <input type="url" id="githubLink" class="form-control" placeholder="https://github.com/johndoe" required>
+                            <div class="error-text" id="error-githubLink">Please provide a valid GitHub link.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedinLink">LinkedIn URL (Optional)</label>
+                            <input type="url" id="linkedinLink" class="form-control" placeholder="https://linkedin.com/in/johndoe">
+                        </div>
+                        <div class="form-group">
+                            <label for="websiteLink">Website URL (Optional)</label>
+                            <input type="url" id="websiteLink" class="form-control" placeholder="https://johndoe.com">
+                        </div>
+                    </div>
+                    <div class="form-group form-group-full" style="margin-top: 20px;">
+                        <label for="summary">Professional Summary <span style="color:#ff4d4f">*</span></label>
+                        <textarea id="summary" class="form-control" placeholder="Write a brief professional summary..." required></textarea>
+                        <button type="button" id="ai-summary-btn" class="btn-ai-enhance" style="margin-top: 8px; font-size: 0.85rem; padding: 6px 12px; border-radius: 4px; background: rgba(144, 19, 254, 0.1); color: #9013fe; border: 1px solid rgba(144, 19, 254, 0.3); cursor: pointer; transition: all 0.2s;"><i class="fas fa-magic"></i> Generate with AI</button>
+                        <div class="error-text" id="error-summary">Please write a brief summary.</div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Qualifications & Accolades -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Qualifications</h3>
+                    <div class="form-group">
+                        <label for="skills">Skills & Expertise (Comma Separated) <span style="color:#ff4d4f">*</span></label>
+                        <input type="text" id="skills" class="form-control" placeholder="e.g. JavaScript, Product Management, UI/UX Design..." required>
+                        <button type="button" id="ai-skills-btn" class="btn-ai-enhance" style="margin-top: 8px; font-size: 0.85rem; padding: 6px 12px; border-radius: 4px; background: rgba(144, 19, 254, 0.1); color: #9013fe; border: 1px solid rgba(144, 19, 254, 0.3); cursor: pointer; transition: all 0.2s;"><i class="fas fa-magic"></i> Suggest Better Skills</button>
+                        <div class="error-text" id="error-skills">Please enter your skills.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Educational Background <span style="color:#ff4d4f">*</span></label>
+                        <textarea id="education" class="form-control" placeholder="e.g. B.S. in Computer Science - Tech University (2020-2024)..." required></textarea>
+                        <div class="error-text" id="error-education">Please outline your education.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="certifications">Certifications & Achievements (Optional)</label>
+                        <textarea id="certifications" class="form-control" placeholder="e.g. AWS Certified Solutions Architect, Winner of Tech Hackathon 2023..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 3: Work & Practical Experience -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-briefcase"></i> Experience & Projects</h3>
+                    <div class="form-group">
+                        <label for="experience">Work Experience <span style="color:#ff4d4f">*</span></label>
+                        <textarea id="experience" class="form-control" placeholder="List your professional work experience..." required></textarea>
+                        <div class="error-text" id="error-experience">Work experience details are required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="projects">Key Projects <span style="color:#ff4d4f">*</span></label>
+                        <textarea id="projects" class="form-control" placeholder="Mention any distinguished projects you have completed..." required></textarea>
+                        <button type="button" id="ai-projects-btn" class="btn-ai-enhance" style="margin-top: 8px; font-size: 0.85rem; padding: 6px 12px; border-radius: 4px; background: rgba(144, 19, 254, 0.1); color: #9013fe; border: 1px solid rgba(144, 19, 254, 0.3); cursor: pointer; transition: all 0.2s;"><i class="fas fa-magic"></i> Improve Descriptions</button>
+                        <div class="error-text" id="error-projects">Please provide your key projects.</div>
+                    </div>
+                </div>
+
+                <!-- Submission Controls -->
+                <div class="submit-btn-container">
+                    <button type="submit" class="submit-btn" id="generate-btn">
+                        <i class="fas fa-wand-magic-sparkles"></i> Generate AI Resume
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- Firebase Validation Logic JS -->
+    <script type="module" src="resume-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Forge - Dashboard</title>
+    <!-- Core styles for global attributes -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Dedicated SaaS dashboard layout styles -->
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Font Awesome for sleek modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body-new">
+
+    <!-- Global Spinner -->
+    <div class="spinner-overlay" id="dashboard-spinner" style="display: flex; z-index: 9999; background: white;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Main App Layout wrapper -->
+    <div class="dashboard-layout" id="dashboard-content" style="display: none;">
+        
+        <!-- Top Navbar Container -->
+        <header class="top-navbar">
+            
+            <div class="navbar-left">
+                <a href="dashboard.html"><img src="resume forge logo.png" alt="Resume Forge Logo" class="dashboard-logo-new"></a>
+            </div>
+            
+            <!-- Horizontal Navigation -->
+            <nav class="navbar-center">
+                <ul class="nav-links">
+                    <li class="active">
+                        <a href="dashboard.html"><i class="fas fa-layer-group"></i> Dashboard</a>
+                    </li>
+                    <li>
+                        <a href="resumes.html"><i class="fas fa-file-invoice"></i> My Resumes</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="navbar-right">
+                <!-- User Profile Display -->
+                <div class="user-profile">
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                    <span id="user-email" class="user-email-text">Loading...</span>
+                </div>
+                
+                <button id="logout-btn" class="navbar-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard Stats Grid -->
+            <div class="dashboard-stats-grid">
+                <!-- Stat: Total Resumes -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(79, 172, 254, 0.1); color: #4facfe;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Resumes</h3>
+                        <p class="stat-number" id="total-resumes-count">0</p>
+                    </div>
+                </div>
+                
+                <!-- Stat: Downloads -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(82, 196, 26, 0.1); color: #52c41a;">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Downloads</h3>
+                        <p class="stat-number" id="total-downloads-count">N/A</p>
+                    </div>
+                </div>
+
+                <!-- Stat: Portfolio Status -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(250, 140, 22, 0.1); color: #fa8c16;">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Portfolio Status</h3>
+                        <p class="stat-text" id="portfolio-status">Inactive</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Settings Section -->
+            <div class="dashboard-section" style="margin-top: 2rem;">
+                <h3>Profile Settings</h3>
+                <div class="profile-settings-card">
+                    <div class="profile-image-wrapper">
+                        <img id="profile-preview-img" src="https://via.placeholder.com/100" alt="Profile Default" class="profile-preview-circle">
+                        <div class="profile-upload-overlay" onclick="document.getElementById('profile-upload-input').click()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <div class="profile-settings-info">
+                        <h4>Profile Picture</h4>
+                        <p>Upload a professional photo. We recommend 100x100px or larger. The image will be used in your resumes and portfolio.</p>
+                        <input type="file" id="profile-upload-input" accept="image/*" style="display: none;">
+                        <button id="upload-profile-btn" class="secondary-btn" style="margin-top: 10px;" disabled><i class="fas fa-upload"></i> Upload Image</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Getting Started Banner -->
+            <div class="dashboard-section">
+                <h3>Welcome Back!</h3>
+                <div class="action-banner">
+                    <div class="banner-content">
+                        <h4>Create your first AI-Powered Resume</h4>
+                        <p>Let our AI engine craft a highly professional resume tailored to your dream job in minutes. ATS friendly, tailored specifically for top recruiting agencies.</p>
+                    </div>
+                    <div class="banner-action">
+                        <button class="primary-btn" onclick="window.location.href='resume-form.html'"><i class="fas fa-plus"></i> Build Resume</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Firebase Auth & General Logic -->
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>

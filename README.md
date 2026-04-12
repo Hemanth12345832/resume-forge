@@ -49,3 +49,4 @@ For security, all API keys are tracked out of the repository. You must provide t
 - Provides instantaneous multi-page switching (Resume Form <-> Dashboard <-> Portfolio)
 - Light/Dark mode themes implemented on the portfolio rendering module.
 - Generates precise, scaled A4 PDFs securely handling tainted canvas/CORS errors natively.
+```

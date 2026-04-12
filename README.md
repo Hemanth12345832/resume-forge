@@ -1,5 +1,6 @@
 # Resume Forge - AI-Powered Resume & Portfolio Builder
 
+**Live Demo:** [https://ai-resume-builder-hemanth.netlify.app](https://ai-resume-builder-hemanth.netlify.app)
 Welcome to **Resume Forge**, a fully functional, modern serverless web application that empowers users to seamlessly build, manage, and instantly output professional AI-assisted ATS-friendly resumes and dynamic portfolios.
 
 Built entirely using Vanilla Javascript, CSS3, and HTML5, the app is powered by the highly optimized managed backend services of Firebase and integrates LLMs for AI-driven summaries and evaluations.

@@ -370,7 +370,7 @@ ${jobDesc || "None provided"}`;
 
         try {
             const payload = {
-                model: "llama-3.3-70b-versatile",
+                model: "openai/gpt-oss-20b",
                 messages: [{ role: "system", content: prompt }],
                 temperature: 0.1,
                 response_format: { type: "json_object" }

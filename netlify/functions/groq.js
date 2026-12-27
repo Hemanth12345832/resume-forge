@@ -20,7 +20,7 @@ exports.handler = async (event) => {
     try {
         const body = JSON.parse(event.body || "{}");
         const payload = {
-            model: body.model || "llama-3.3-70b-versatile",
+            model: body.model || "openai/gpt-oss-20b",
             messages: body.messages || [],
             temperature: body.temperature !== undefined ? body.temperature : 0.3
         };

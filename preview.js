@@ -370,7 +370,7 @@ ${jobDesc || "None provided"}`;
 
         try {
             const payload = {
-                model: "llama-3.1-8b-instant",
+                model: "llama-3.3-70b-versatile",
                 messages: [{ role: "system", content: prompt }],
                 temperature: 0.1,
                 response_format: { type: "json_object" }

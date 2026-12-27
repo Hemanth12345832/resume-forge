@@ -245,7 +245,7 @@ Make sure all skills listed in the input skills list are present in the output a
 
 async function callGroqAPI(prompt, jsonMode = false) {
     const payload = {
-        model: "llama-3.1-8b-instant",
+        model: "llama-3.3-70b-versatile",
         messages: [{ role: "user", content: prompt }],
         temperature: jsonMode ? 0.1 : 0.4
     };

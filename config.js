@@ -12,6 +12,6 @@ export const CONFIG = {
         appId: "1:917448780092:web:c8831728ab94d8fa7b9639",
         measurementId: "G-0FNL3LG8MX"
     },
-    GEMINI_API_KEY: "AIzaSyAJ4LdBqcRiGuSHyAb0wNyW7L9xypvO0O8",
-    GROQ_API_KEY: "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"
+    GEMINI_API_KEY: "",
+    GROQ_API_KEY: ""
 };

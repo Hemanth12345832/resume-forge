@@ -369,19 +369,29 @@ Job Description (optional):
 ${jobDesc || "None provided"}`;
 
         try {
-            const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            const payload = {
+                model: "llama-3.1-8b-instant",
+                messages: [{ role: "system", content: prompt }],
+                temperature: 0.1,
+                response_format: { type: "json_object" }
+            };
+
+            let response = await fetch("/.netlify/functions/groq", {
                 method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${GROQ_API_KEY}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    model: "llama-3.1-8b-instant",
-                    messages: [{ role: "system", content: prompt }],
-                    temperature: 0.1,
-                    response_format: { type: "json_object" }
-                })
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
             });
+
+            if (response.status === 404 && GROQ_API_KEY) {
+                response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${GROQ_API_KEY}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+            }
             
             if (!response.ok) {
                 const errTxt = await response.text();
